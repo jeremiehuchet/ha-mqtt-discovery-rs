@@ -1,0 +1,356 @@
+{
+  "home_assistant_version": "2026.12.0",
+  "components": {
+    "alarm_control_panel": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "binary_sensor": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "button": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "camera": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "climate": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.climate.valid_humidity_range_configuration",
+        "homeassistant.components.mqtt.climate.valid_humidity_state_configuration",
+        "homeassistant.components.mqtt.climate.valid_preset_mode_configuration"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "cover": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.cover.validate_options"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "date": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "datetime": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "device_automation": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "device_tracker": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.device_tracker.valid_config"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "event": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "fan": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.fan.valid_preset_mode_configuration",
+        "homeassistant.components.mqtt.fan.valid_speed_range_configuration"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "humidifier": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.humidifier.valid_humidity_range_configuration",
+        "homeassistant.components.mqtt.humidifier.valid_mode_configuration"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "image": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.image.validate_topic_required"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "infrared": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "lawn_mower": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "light": {
+      "unconverted_rules": [
+        "homeassistant.components.light.helper.valid_supported_color_modes"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "lock": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "notify": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "number": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.number.validate_config"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "scene": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "siren": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "select": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "sensor": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.sensor.validate_sensor_state_and_device_class_config"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "switch": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "tag": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "text": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.text.valid_text_size_configuration"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "time": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "update": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "vacuum": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.vacuum.validate_clean_area_config"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "valve": {
+      "unconverted_rules": [
+        "homeassistant.components.mqtt.valve._validate_and_add_defaults"
+      ],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    },
+    "water_heater": {
+      "unconverted_rules": [],
+      "deprecated_options": {
+        "via_hub": {
+          "removed": true,
+          "replacement": null,
+          "breaks_in_ha_version": null
+        }
+      }
+    }
+  },
+  "device": {
+    "unconverted_rules": []
+  }
+}

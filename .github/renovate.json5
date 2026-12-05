@@ -5,5 +5,7 @@
     ":disableRateLimiting",
     "local>jeremiehuchet/renovate-runner"
   ],
-  enabledManagers: ["cargo", "github-actions"],
+  enabledManagers: ["cargo", "github-actions", "nix"],
+  // Home Assistant itself is updated by .github/workflows/update.yml.
+  lockFileMaintenance: { enabled: true },
 }

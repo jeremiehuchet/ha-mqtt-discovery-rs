@@ -13,14 +13,14 @@ jobs:
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
     - uses: cachix/install-nix-action@19effe9fe722874e6d46dd7182e4b8b7a43c4a99 # v31
-    - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
-      with:
-        name: devenv
-    - name: Install devenv.sh
-      run: nix profile install tarball+https://install.devenv.sh/latest
 
-    - name: Build the devenv shell and run any pre-commit hooks
-      run: devenv ci
+    - name: Check that the generated code matches the schemas
+      run: |
+        nix develop --command ha-codegen
+        git diff --exit-code src/generated
 
-    - name: Run a single command in the devenv shell
-      run: devenv shell cargo test
+    - name: Lint
+      run: nix develop --command cargo clippy --all-targets -- --deny warnings
+
+    - name: Test
+      run: nix develop --command cargo test

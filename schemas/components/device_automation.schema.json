@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MQTT discovery payload: device_automation",
+  "description": "Payload of <discovery_prefix>/device_automation/[<node_id>/]<object_id>/config. Home Assistant 2026.12.0.",
+  "type": "object",
+  "properties": {
+    "qos": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "default": 0
+    },
+    "encoding": {
+      "type": "string",
+      "description": "Python codec name. An empty string passes the raw payload.",
+      "default": "utf-8",
+      "x-ha-abbreviation": "e"
+    },
+    "group": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "x-ha-abbreviation": "grp"
+    },
+    "automation_type": {
+      "type": "string",
+      "x-ha-abbreviation": "atype"
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "identifiers": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "ids"
+        },
+        "connections": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "cns"
+        },
+        "manufacturer": {
+          "type": "string",
+          "x-ha-abbreviation": "mf"
+        },
+        "model": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl"
+        },
+        "model_id": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "hw"
+        },
+        "serial_number": {
+          "type": "string",
+          "x-ha-abbreviation": "sn"
+        },
+        "sw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "sw"
+        },
+        "via_device": {
+          "type": "string"
+        },
+        "suggested_area": {
+          "type": "string",
+          "x-ha-abbreviation": "sa"
+        },
+        "configuration_url": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "cu"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": []
+        },
+        "cns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": []
+        },
+        "mf": {
+          "type": "string"
+        },
+        "mdl": {
+          "type": "string"
+        },
+        "mdl_id": {
+          "type": "string"
+        },
+        "hw": {
+          "type": "string"
+        },
+        "sn": {
+          "type": "string"
+        },
+        "sw": {
+          "type": "string"
+        },
+        "sa": {
+          "type": "string"
+        },
+        "cu": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "identifiers": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "ids"
+            },
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "identifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "ids"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "ids"
+          ],
+          "properties": {
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "connections": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "cns"
+            },
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "connections"
+                  ]
+                },
+                {
+                  "required": [
+                    "cns"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "cns"
+          ],
+          "properties": {
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "x-ha-abbreviation": "dev"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": null,
+      "x-ha-abbreviation": "pl"
+    },
+    "subtype": {
+      "type": "string",
+      "x-ha-abbreviation": "stype"
+    },
+    "topic": {
+      "type": "string",
+      "x-ha-abbreviation": "t"
+    },
+    "type": {
+      "type": "string"
+    },
+    "value_template": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": null,
+      "x-ha-abbreviation": "val_tpl"
+    },
+    "e": {
+      "type": "string",
+      "description": "Python codec name. An empty string passes the raw payload.",
+      "default": "utf-8"
+    },
+    "grp": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "atype": {
+      "type": "string"
+    },
+    "dev": {
+      "type": "object",
+      "properties": {
+        "identifiers": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "ids"
+        },
+        "connections": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "cns"
+        },
+        "manufacturer": {
+          "type": "string",
+          "x-ha-abbreviation": "mf"
+        },
+        "model": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl"
+        },
+        "model_id": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "hw"
+        },
+        "serial_number": {
+          "type": "string",
+          "x-ha-abbreviation": "sn"
+        },
+        "sw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "sw"
+        },
+        "via_device": {
+          "type": "string"
+        },
+        "suggested_area": {
+          "type": "string",
+          "x-ha-abbreviation": "sa"
+        },
+        "configuration_url": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "cu"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": []
+        },
+        "cns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": []
+        },
+        "mf": {
+          "type": "string"
+        },
+        "mdl": {
+          "type": "string"
+        },
+        "mdl_id": {
+          "type": "string"
+        },
+        "hw": {
+          "type": "string"
+        },
+        "sn": {
+          "type": "string"
+        },
+        "sw": {
+          "type": "string"
+        },
+        "sa": {
+          "type": "string"
+        },
+        "cu": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "identifiers": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "ids"
+            },
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "identifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "ids"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "ids"
+          ],
+          "properties": {
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "connections": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "cns"
+            },
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "connections"
+                  ]
+                },
+                {
+                  "required": [
+                    "cns"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "cns"
+          ],
+          "properties": {
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "pl": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": null
+    },
+    "stype": {
+      "type": "string"
+    },
+    "t": {
+      "type": "string"
+    },
+    "val_tpl": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": null
+    },
+    "~": {
+      "type": "string",
+      "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "type"
+  ],
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "automation_type"
+          ]
+        },
+        {
+          "required": [
+            "atype"
+          ]
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "required": [
+            "device"
+          ]
+        },
+        {
+          "required": [
+            "dev"
+          ]
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "required": [
+            "subtype"
+          ]
+        },
+        {
+          "required": [
+            "stype"
+          ]
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "required": [
+            "topic"
+          ]
+        },
+        {
+          "required": [
+            "t"
+          ]
+        }
+      ]
+    }
+  ]
+}

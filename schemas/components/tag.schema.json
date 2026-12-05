@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MQTT discovery payload: tag",
+  "description": "Payload of <discovery_prefix>/tag/[<node_id>/]<object_id>/config. Home Assistant 2026.12.0.",
+  "type": "object",
+  "properties": {
+    "qos": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "default": 0
+    },
+    "encoding": {
+      "type": "string",
+      "description": "Python codec name. An empty string passes the raw payload.",
+      "default": "utf-8",
+      "x-ha-abbreviation": "e"
+    },
+    "group": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "x-ha-abbreviation": "grp"
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "identifiers": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "ids"
+        },
+        "connections": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "cns"
+        },
+        "manufacturer": {
+          "type": "string",
+          "x-ha-abbreviation": "mf"
+        },
+        "model": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl"
+        },
+        "model_id": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "hw"
+        },
+        "serial_number": {
+          "type": "string",
+          "x-ha-abbreviation": "sn"
+        },
+        "sw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "sw"
+        },
+        "via_device": {
+          "type": "string"
+        },
+        "suggested_area": {
+          "type": "string",
+          "x-ha-abbreviation": "sa"
+        },
+        "configuration_url": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "cu"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": []
+        },
+        "cns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": []
+        },
+        "mf": {
+          "type": "string"
+        },
+        "mdl": {
+          "type": "string"
+        },
+        "mdl_id": {
+          "type": "string"
+        },
+        "hw": {
+          "type": "string"
+        },
+        "sn": {
+          "type": "string"
+        },
+        "sw": {
+          "type": "string"
+        },
+        "sa": {
+          "type": "string"
+        },
+        "cu": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "identifiers": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "ids"
+            },
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "identifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "ids"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "ids"
+          ],
+          "properties": {
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "connections": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "cns"
+            },
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "connections"
+                  ]
+                },
+                {
+                  "required": [
+                    "cns"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "cns"
+          ],
+          "properties": {
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "x-ha-abbreviation": "dev"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+      "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+      "x-ha-abbreviation": "t"
+    },
+    "value_template": {
+      "type": "string",
+      "description": "Jinja2 template.",
+      "x-ha-abbreviation": "val_tpl"
+    },
+    "e": {
+      "type": "string",
+      "description": "Python codec name. An empty string passes the raw payload.",
+      "default": "utf-8"
+    },
+    "grp": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "dev": {
+      "type": "object",
+      "properties": {
+        "identifiers": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "ids"
+        },
+        "connections": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": [],
+          "x-ha-abbreviation": "cns"
+        },
+        "manufacturer": {
+          "type": "string",
+          "x-ha-abbreviation": "mf"
+        },
+        "model": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl"
+        },
+        "model_id": {
+          "type": "string",
+          "x-ha-abbreviation": "mdl_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "hw"
+        },
+        "serial_number": {
+          "type": "string",
+          "x-ha-abbreviation": "sn"
+        },
+        "sw_version": {
+          "type": "string",
+          "x-ha-abbreviation": "sw"
+        },
+        "via_device": {
+          "type": "string"
+        },
+        "suggested_area": {
+          "type": "string",
+          "x-ha-abbreviation": "sa"
+        },
+        "configuration_url": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "cu"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": []
+        },
+        "cns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2
+              }
+            }
+          ],
+          "default": []
+        },
+        "mf": {
+          "type": "string"
+        },
+        "mdl": {
+          "type": "string"
+        },
+        "mdl_id": {
+          "type": "string"
+        },
+        "hw": {
+          "type": "string"
+        },
+        "sn": {
+          "type": "string"
+        },
+        "sw": {
+          "type": "string"
+        },
+        "sa": {
+          "type": "string"
+        },
+        "cu": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "identifiers": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "ids"
+            },
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "identifiers"
+                  ]
+                },
+                {
+                  "required": [
+                    "ids"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "ids"
+          ],
+          "properties": {
+            "ids": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "connections": {
+              "minItems": 1,
+              "minLength": 1,
+              "x-ha-abbreviation": "cns"
+            },
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "connections"
+                  ]
+                },
+                {
+                  "required": [
+                    "cns"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "cns"
+          ],
+          "properties": {
+            "cns": {
+              "minItems": 1,
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "t": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+      "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+    },
+    "val_tpl": {
+      "type": "string",
+      "description": "Jinja2 template."
+    },
+    "~": {
+      "type": "string",
+      "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "topic"
+          ]
+        },
+        {
+          "required": [
+            "t"
+          ]
+        }
+      ]
+    }
+  ]
+}

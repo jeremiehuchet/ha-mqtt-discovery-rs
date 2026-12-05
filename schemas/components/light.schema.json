@@ -1,0 +1,5072 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MQTT discovery payload: light",
+  "description": "Payload of <discovery_prefix>/light/[<node_id>/]<object_id>/config. Home Assistant 2026.12.0.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "anyOf": [
+        {
+          "const": "basic"
+        },
+        {
+          "const": "json"
+        },
+        {
+          "const": "template"
+        }
+      ],
+      "default": "basic"
+    },
+    "~": {
+      "type": "string",
+      "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+    }
+  },
+  "additionalProperties": true,
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "qos": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "default": 0
+        },
+        "encoding": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8",
+          "x-ha-abbreviation": "e"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "grp"
+        },
+        "command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "cmd_t"
+        },
+        "optimistic": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "opt"
+        },
+        "retain": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "ret"
+        },
+        "state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "stat_t"
+        },
+        "brightness_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "bri_cmd_tpl"
+        },
+        "brightness_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "bri_cmd_t"
+        },
+        "brightness_scale": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255,
+          "x-ha-abbreviation": "bri_scl"
+        },
+        "brightness_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "bri_stat_t"
+        },
+        "brightness_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "bri_val_tpl"
+        },
+        "color_mode_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "clrm_stat_t"
+        },
+        "color_mode_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "clrm_val_tpl"
+        },
+        "color_temp_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "clr_temp_cmd_tpl"
+        },
+        "color_temp_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "clr_temp_cmd_t"
+        },
+        "color_temp_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "clr_temp_stat_t"
+        },
+        "color_temp_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "clr_temp_val_tpl"
+        },
+        "color_temp_kelvin": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "clr_temp_k"
+        },
+        "effect_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "fx_cmd_tpl"
+        },
+        "effect_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "fx_cmd_t"
+        },
+        "effect_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "fx_list"
+        },
+        "effect_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "fx_stat_t"
+        },
+        "effect_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "fx_val_tpl"
+        },
+        "hs_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "hs_cmd_tpl"
+        },
+        "hs_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "hs_cmd_t"
+        },
+        "hs_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "hs_stat_t"
+        },
+        "hs_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "hs_val_tpl"
+        },
+        "max_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_mirs"
+        },
+        "min_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_mirs"
+        },
+        "max_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_k"
+        },
+        "min_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_k"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_command_type": {
+          "enum": [
+            "first",
+            "last",
+            "brightness"
+          ],
+          "default": "last",
+          "x-ha-abbreviation": "on_cmd_type"
+        },
+        "payload_off": {
+          "type": "string",
+          "default": "OFF",
+          "x-ha-abbreviation": "pl_off"
+        },
+        "payload_on": {
+          "type": "string",
+          "default": "ON",
+          "x-ha-abbreviation": "pl_on"
+        },
+        "rgb_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgb_cmd_tpl"
+        },
+        "rgb_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgb_cmd_t"
+        },
+        "rgb_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgb_stat_t"
+        },
+        "rgb_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgb_val_tpl"
+        },
+        "rgbw_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgbw_cmd_tpl"
+        },
+        "rgbw_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgbw_cmd_t"
+        },
+        "rgbw_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgbw_stat_t"
+        },
+        "rgbw_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgbw_val_tpl"
+        },
+        "rgbww_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgbww_cmd_tpl"
+        },
+        "rgbww_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgbww_cmd_t"
+        },
+        "rgbww_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "rgbww_stat_t"
+        },
+        "rgbww_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "rgbww_val_tpl"
+        },
+        "state_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "stat_val_tpl"
+        },
+        "white_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "whit_cmd_t"
+        },
+        "white_scale": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255,
+          "x-ha-abbreviation": "whit_scl"
+        },
+        "xy_command_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "xy_cmd_tpl"
+        },
+        "xy_command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "xy_cmd_t"
+        },
+        "xy_state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "xy_stat_t"
+        },
+        "xy_value_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "xy_val_tpl"
+        },
+        "availability_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "avty_t"
+        },
+        "availability_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "avty_tpl"
+        },
+        "payload_available": {
+          "type": "string",
+          "default": "online",
+          "x-ha-abbreviation": "pl_avail"
+        },
+        "payload_not_available": {
+          "type": "string",
+          "default": "offline",
+          "x-ha-abbreviation": "pl_not_avail"
+        },
+        "availability_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest",
+          "x-ha-abbreviation": "avty_mode"
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "x-ha-abbreviation": "avty"
+        },
+        "device": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ],
+          "x-ha-abbreviation": "dev"
+        },
+        "entity_picture": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "ent_pic"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "x-ha-abbreviation": "o"
+        },
+        "enabled_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "en"
+        },
+        "entity_category": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ],
+          "x-ha-abbreviation": "ent_cat"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ],
+          "x-ha-abbreviation": "ic"
+        },
+        "json_attributes_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "json_attr_t"
+        },
+        "json_attributes_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "json_attr_tpl"
+        },
+        "default_entity_id": {
+          "type": "string",
+          "x-ha-abbreviation": "def_ent_id"
+        },
+        "message_expiry_interval": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period.",
+          "x-ha-abbreviation": "msg_exp_int"
+        },
+        "unique_id": {
+          "type": "string",
+          "x-ha-abbreviation": "uniq_id"
+        },
+        "visible_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "vis"
+        },
+        "schema": {
+          "const": "basic"
+        },
+        "e": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8"
+        },
+        "grp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "opt": {
+          "type": "boolean",
+          "default": false
+        },
+        "ret": {
+          "type": "boolean",
+          "default": false
+        },
+        "stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "bri_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "bri_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "bri_scl": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255
+        },
+        "bri_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "bri_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "clrm_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "clrm_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "clr_temp_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "clr_temp_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "clr_temp_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "clr_temp_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "clr_temp_k": {
+          "type": "boolean",
+          "default": false
+        },
+        "fx_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "fx_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "fx_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "fx_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "fx_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "hs_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "hs_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "hs_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "hs_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "max_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "on_cmd_type": {
+          "enum": [
+            "first",
+            "last",
+            "brightness"
+          ],
+          "default": "last"
+        },
+        "pl_off": {
+          "type": "string",
+          "default": "OFF"
+        },
+        "pl_on": {
+          "type": "string",
+          "default": "ON"
+        },
+        "rgb_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "rgb_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgb_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgb_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "rgbw_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "rgbw_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgbw_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgbw_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "rgbww_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "rgbww_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgbww_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "rgbww_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "stat_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "whit_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "whit_scl": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255
+        },
+        "xy_cmd_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "xy_cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "xy_stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "xy_val_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "avty_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "avty_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "pl_avail": {
+          "type": "string",
+          "default": "online"
+        },
+        "pl_not_avail": {
+          "type": "string",
+          "default": "offline"
+        },
+        "avty_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest"
+        },
+        "avty": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "dev": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "ent_pic": {
+          "type": "string",
+          "format": "uri"
+        },
+        "o": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ]
+        },
+        "en": {
+          "type": "boolean",
+          "default": true
+        },
+        "ent_cat": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ]
+        },
+        "ic": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ]
+        },
+        "json_attr_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "json_attr_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "def_ent_id": {
+          "type": "string"
+        },
+        "msg_exp_int": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period."
+        },
+        "uniq_id": {
+          "type": "string"
+        },
+        "vis": {
+          "type": "boolean",
+          "default": true
+        },
+        "~": {
+          "type": "string",
+          "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "availability_topic",
+                  "availability"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "command_topic"
+              ]
+            },
+            {
+              "required": [
+                "cmd_t"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-ha-tag": "basic"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "encoding": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8",
+          "x-ha-abbreviation": "e"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "grp"
+        },
+        "command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "cmd_t"
+        },
+        "optimistic": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "opt"
+        },
+        "brightness": {
+          "type": "boolean",
+          "default": false
+        },
+        "brightness_scale": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255,
+          "x-ha-abbreviation": "bri_scl"
+        },
+        "color_temp_kelvin": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "clr_temp_k"
+        },
+        "effect": {
+          "type": "boolean",
+          "default": false
+        },
+        "effect_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "fx_list"
+        },
+        "flash": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "flsh"
+        },
+        "flash_time_long": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 10,
+          "x-ha-abbreviation": "flsh_tlng"
+        },
+        "flash_time_short": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 2,
+          "x-ha-abbreviation": "flsh_tsht"
+        },
+        "max_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_mirs"
+        },
+        "min_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_mirs"
+        },
+        "max_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_k"
+        },
+        "min_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_k"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qos": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "default": 0
+        },
+        "retain": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "ret"
+        },
+        "state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "stat_t"
+        },
+        "supported_color_modes": {
+          "anyOf": [
+            {
+              "enum": [
+                "brightness",
+                "color_temp",
+                "hs",
+                "onoff",
+                "rgb",
+                "rgbw",
+                "rgbww",
+                "white",
+                "xy"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "brightness",
+                  "color_temp",
+                  "hs",
+                  "onoff",
+                  "rgb",
+                  "rgbw",
+                  "rgbww",
+                  "white",
+                  "xy"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ],
+          "x-ha-abbreviation": "sup_clrm"
+        },
+        "transition": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "trns"
+        },
+        "white_scale": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255,
+          "x-ha-abbreviation": "whit_scl"
+        },
+        "availability_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "avty_t"
+        },
+        "availability_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "avty_tpl"
+        },
+        "payload_available": {
+          "type": "string",
+          "default": "online",
+          "x-ha-abbreviation": "pl_avail"
+        },
+        "payload_not_available": {
+          "type": "string",
+          "default": "offline",
+          "x-ha-abbreviation": "pl_not_avail"
+        },
+        "availability_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest",
+          "x-ha-abbreviation": "avty_mode"
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "x-ha-abbreviation": "avty"
+        },
+        "device": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ],
+          "x-ha-abbreviation": "dev"
+        },
+        "entity_picture": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "ent_pic"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "x-ha-abbreviation": "o"
+        },
+        "enabled_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "en"
+        },
+        "entity_category": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ],
+          "x-ha-abbreviation": "ent_cat"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ],
+          "x-ha-abbreviation": "ic"
+        },
+        "json_attributes_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "json_attr_t"
+        },
+        "json_attributes_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "json_attr_tpl"
+        },
+        "default_entity_id": {
+          "type": "string",
+          "x-ha-abbreviation": "def_ent_id"
+        },
+        "message_expiry_interval": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period.",
+          "x-ha-abbreviation": "msg_exp_int"
+        },
+        "unique_id": {
+          "type": "string",
+          "x-ha-abbreviation": "uniq_id"
+        },
+        "visible_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "vis"
+        },
+        "schema": {
+          "const": "json"
+        },
+        "e": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8"
+        },
+        "grp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "opt": {
+          "type": "boolean",
+          "default": false
+        },
+        "bri_scl": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255
+        },
+        "clr_temp_k": {
+          "type": "boolean",
+          "default": false
+        },
+        "fx_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "flsh": {
+          "type": "boolean",
+          "default": true
+        },
+        "flsh_tlng": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 10
+        },
+        "flsh_tsht": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 2
+        },
+        "max_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ret": {
+          "type": "boolean",
+          "default": false
+        },
+        "stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "sup_clrm": {
+          "anyOf": [
+            {
+              "enum": [
+                "brightness",
+                "color_temp",
+                "hs",
+                "onoff",
+                "rgb",
+                "rgbw",
+                "rgbww",
+                "white",
+                "xy"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "brightness",
+                  "color_temp",
+                  "hs",
+                  "onoff",
+                  "rgb",
+                  "rgbw",
+                  "rgbww",
+                  "white",
+                  "xy"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "trns": {
+          "type": "boolean",
+          "default": true
+        },
+        "whit_scl": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 255
+        },
+        "avty_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "avty_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "pl_avail": {
+          "type": "string",
+          "default": "online"
+        },
+        "pl_not_avail": {
+          "type": "string",
+          "default": "offline"
+        },
+        "avty_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest"
+        },
+        "avty": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "dev": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "ent_pic": {
+          "type": "string",
+          "format": "uri"
+        },
+        "o": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ]
+        },
+        "en": {
+          "type": "boolean",
+          "default": true
+        },
+        "ent_cat": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ]
+        },
+        "ic": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ]
+        },
+        "json_attr_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "json_attr_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "def_ent_id": {
+          "type": "string"
+        },
+        "msg_exp_int": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period."
+        },
+        "uniq_id": {
+          "type": "string"
+        },
+        "vis": {
+          "type": "boolean",
+          "default": true
+        },
+        "~": {
+          "type": "string",
+          "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "schema"
+      ],
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "availability_topic",
+                  "availability"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "command_topic"
+              ]
+            },
+            {
+              "required": [
+                "cmd_t"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-ha-tag": "json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "qos": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "default": 0
+        },
+        "encoding": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8",
+          "x-ha-abbreviation": "e"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "grp"
+        },
+        "command_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "cmd_t"
+        },
+        "optimistic": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "opt"
+        },
+        "retain": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "ret"
+        },
+        "state_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "stat_t"
+        },
+        "blue_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "b_tpl"
+        },
+        "brightness_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "bri_tpl"
+        },
+        "color_temp_kelvin": {
+          "type": "boolean",
+          "default": false,
+          "x-ha-abbreviation": "clr_temp_k"
+        },
+        "color_temp_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "clr_temp_tpl"
+        },
+        "command_off_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "cmd_off_tpl"
+        },
+        "command_on_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "cmd_on_tpl"
+        },
+        "effect_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "x-ha-abbreviation": "fx_list"
+        },
+        "effect_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "fx_tpl"
+        },
+        "green_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "g_tpl"
+        },
+        "max_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_k"
+        },
+        "min_kelvin": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_k"
+        },
+        "max_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "max_mirs"
+        },
+        "min_mireds": {
+          "type": "integer",
+          "minimum": 0,
+          "x-ha-abbreviation": "min_mirs"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "red_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "r_tpl"
+        },
+        "state_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "stat_tpl"
+        },
+        "availability_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "avty_t"
+        },
+        "availability_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "avty_tpl"
+        },
+        "payload_available": {
+          "type": "string",
+          "default": "online",
+          "x-ha-abbreviation": "pl_avail"
+        },
+        "payload_not_available": {
+          "type": "string",
+          "default": "offline",
+          "x-ha-abbreviation": "pl_not_avail"
+        },
+        "availability_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest",
+          "x-ha-abbreviation": "avty_mode"
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "x-ha-abbreviation": "avty"
+        },
+        "device": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ],
+          "x-ha-abbreviation": "dev"
+        },
+        "entity_picture": {
+          "type": "string",
+          "format": "uri",
+          "x-ha-abbreviation": "ent_pic"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "x-ha-abbreviation": "o"
+        },
+        "enabled_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "en"
+        },
+        "entity_category": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ],
+          "x-ha-abbreviation": "ent_cat"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ],
+          "x-ha-abbreviation": "ic"
+        },
+        "json_attributes_topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+          "x-ha-abbreviation": "json_attr_t"
+        },
+        "json_attributes_template": {
+          "type": "string",
+          "description": "Jinja2 template.",
+          "x-ha-abbreviation": "json_attr_tpl"
+        },
+        "default_entity_id": {
+          "type": "string",
+          "x-ha-abbreviation": "def_ent_id"
+        },
+        "message_expiry_interval": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period.",
+          "x-ha-abbreviation": "msg_exp_int"
+        },
+        "unique_id": {
+          "type": "string",
+          "x-ha-abbreviation": "uniq_id"
+        },
+        "visible_by_default": {
+          "type": "boolean",
+          "default": true,
+          "x-ha-abbreviation": "vis"
+        },
+        "schema": {
+          "const": "template"
+        },
+        "e": {
+          "type": "string",
+          "description": "Python codec name. An empty string passes the raw payload.",
+          "default": "utf-8"
+        },
+        "grp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cmd_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f+#]+$",
+          "description": "MQTT topic name. Wildcards are not allowed. A leading or trailing ~ is replaced by the base topic."
+        },
+        "opt": {
+          "type": "boolean",
+          "default": false
+        },
+        "ret": {
+          "type": "boolean",
+          "default": false
+        },
+        "stat_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "b_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "bri_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "clr_temp_k": {
+          "type": "boolean",
+          "default": false
+        },
+        "clr_temp_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "cmd_off_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "cmd_on_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "fx_list": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "fx_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "g_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "max_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_mirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "r_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "stat_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "avty_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "avty_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "pl_avail": {
+          "type": "string",
+          "default": "online"
+        },
+        "pl_not_avail": {
+          "type": "string",
+          "default": "offline"
+        },
+        "avty_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "latest"
+          ],
+          "default": "latest"
+        },
+        "avty": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                  "x-ha-abbreviation": "t"
+                },
+                "payload_available": {
+                  "type": "string",
+                  "default": "online",
+                  "x-ha-abbreviation": "pl_avail"
+                },
+                "payload_not_available": {
+                  "type": "string",
+                  "default": "offline",
+                  "x-ha-abbreviation": "pl_not_avail"
+                },
+                "value_template": {
+                  "type": "string",
+                  "description": "Jinja2 template.",
+                  "x-ha-abbreviation": "val_tpl"
+                },
+                "t": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                  "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                },
+                "pl_avail": {
+                  "type": "string",
+                  "default": "online"
+                },
+                "pl_not_avail": {
+                  "type": "string",
+                  "default": "offline"
+                },
+                "val_tpl": {
+                  "type": "string",
+                  "description": "Jinja2 template."
+                },
+                "~": {
+                  "type": "string",
+                  "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "topic"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "t"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic.",
+                    "x-ha-abbreviation": "t"
+                  },
+                  "payload_available": {
+                    "type": "string",
+                    "default": "online",
+                    "x-ha-abbreviation": "pl_avail"
+                  },
+                  "payload_not_available": {
+                    "type": "string",
+                    "default": "offline",
+                    "x-ha-abbreviation": "pl_not_avail"
+                  },
+                  "value_template": {
+                    "type": "string",
+                    "description": "Jinja2 template.",
+                    "x-ha-abbreviation": "val_tpl"
+                  },
+                  "t": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+                    "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+                  },
+                  "pl_avail": {
+                    "type": "string",
+                    "default": "online"
+                  },
+                  "pl_not_avail": {
+                    "type": "string",
+                    "default": "offline"
+                  },
+                  "val_tpl": {
+                    "type": "string",
+                    "description": "Jinja2 template."
+                  },
+                  "~": {
+                    "type": "string",
+                    "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+                  }
+                },
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "topic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "t"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "dev": {
+          "type": "object",
+          "properties": {
+            "identifiers": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "ids"
+            },
+            "connections": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": [],
+              "x-ha-abbreviation": "cns"
+            },
+            "manufacturer": {
+              "type": "string",
+              "x-ha-abbreviation": "mf"
+            },
+            "model": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl"
+            },
+            "model_id": {
+              "type": "string",
+              "x-ha-abbreviation": "mdl_id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "hw"
+            },
+            "serial_number": {
+              "type": "string",
+              "x-ha-abbreviation": "sn"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "via_device": {
+              "type": "string"
+            },
+            "suggested_area": {
+              "type": "string",
+              "x-ha-abbreviation": "sa"
+            },
+            "configuration_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "cu"
+            },
+            "child_device": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "x-ha-abbreviation": "cdev"
+            },
+            "ids": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": []
+            },
+            "cns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 2
+                  }
+                }
+              ],
+              "default": []
+            },
+            "mf": {
+              "type": "string"
+            },
+            "mdl": {
+              "type": "string"
+            },
+            "mdl_id": {
+              "type": "string"
+            },
+            "hw": {
+              "type": "string"
+            },
+            "sn": {
+              "type": "string"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "sa": {
+              "type": "string"
+            },
+            "cu": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cdev": {
+              "type": "object",
+              "properties": {
+                "identifiers": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "x-ha-abbreviation": "ids"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ids": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "identifiers": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "ids"
+                },
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "identifiers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ids"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "connections": {
+                  "minItems": 1,
+                  "minLength": 1,
+                  "x-ha-abbreviation": "cns"
+                },
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              },
+              "allOf": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "connections"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "cns"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "required": [
+                "cns"
+              ],
+              "properties": {
+                "cns": {
+                  "minItems": 1,
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "ent_pic": {
+          "type": "string",
+          "format": "uri"
+        },
+        "o": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sw_version": {
+              "type": "string",
+              "x-ha-abbreviation": "sw"
+            },
+            "support_url": {
+              "type": "string",
+              "format": "uri",
+              "x-ha-abbreviation": "url"
+            },
+            "sw": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ]
+        },
+        "en": {
+          "type": "boolean",
+          "default": true
+        },
+        "ent_cat": {
+          "enum": [
+            "config",
+            "diagnostic"
+          ]
+        },
+        "ic": {
+          "type": "string",
+          "pattern": "^\\S*:\\S*$",
+          "examples": [
+            "mdi:thermometer"
+          ]
+        },
+        "json_attr_t": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:#|(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*)(?:/(?:\\+|[^\\u0000-\\u001f\\u007f-\\u009f/+#]*))*(?:/#)?)$",
+          "description": "MQTT topic filter. + must fill a whole level, # must be the last level. A leading or trailing ~ is replaced by the base topic."
+        },
+        "json_attr_tpl": {
+          "type": "string",
+          "description": "Jinja2 template."
+        },
+        "def_ent_id": {
+          "type": "string"
+        },
+        "msg_exp_int": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "milliseconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          ],
+          "description": "Message expiry interval, in seconds or as a time period."
+        },
+        "uniq_id": {
+          "type": "string"
+        },
+        "vis": {
+          "type": "boolean",
+          "default": true
+        },
+        "~": {
+          "type": "string",
+          "description": "Base topic, replaces a leading or trailing ~ in the *_topic options."
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "schema"
+      ],
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "availability_topic",
+                  "availability"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "command_topic"
+              ]
+            },
+            {
+              "required": [
+                "cmd_t"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "command_off_template"
+              ]
+            },
+            {
+              "required": [
+                "cmd_off_tpl"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "command_on_template"
+              ]
+            },
+            {
+              "required": [
+                "cmd_on_tpl"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-ha-tag": "template"
+    }
+  ],
+  "x-ha-discriminator": "schema"
+}

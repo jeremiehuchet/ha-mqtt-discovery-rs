@@ -1,0 +1,44 @@
+name: "Update Home Assistant"
+
+# Regenerates the schemas and the Rust types from the latest Home Assistant release,
+# and opens (or updates) a pull request when they changed.
+on:
+  schedule:
+    - cron: "0 5 * * 1" # every Monday
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Home Assistant version (latest release when empty)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+    - uses: cachix/install-nix-action@19effe9fe722874e6d46dd7182e4b8b7a43c4a99 # v31
+
+    - name: Regenerate from Home Assistant
+      id: update
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        nix develop --command ha-update ${VERSION:+"$VERSION"}
+        echo "version=$(cat generator/HA_VERSION)" >> "$GITHUB_OUTPUT"
+
+    - name: Open a pull request
+      uses: peter-evans/create-pull-request@v7
+      with:
+        branch: update/home-assistant
+        commit-message: "feat: generate from Home Assistant ${{ steps.update.outputs.version }}"
+        title: "Generate from Home Assistant ${{ steps.update.outputs.version }}"
+        body: |
+          Schemas and Rust types regenerated from Home Assistant ${{ steps.update.outputs.version }} by `ha-update`.
+
+          Check `schemas/report.json` for new validation rules that the schemas cannot express.
+        delete-branch: true

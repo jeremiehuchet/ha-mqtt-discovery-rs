@@ -1,17 +1,15 @@
-
-# Devenv
-.devenv*
-devenv.local.nix
-
-# direnv
-.direnv
-
-# pre-commit
-.pre-commit-config.yaml
-
-.idea/
-
-# Added by cargo
-
+# Rust
 /target
 /Cargo.lock
+
+# Nix and direnv
+/result*
+.direnv/
+
+# Home Assistant virtual environments created by ha-venv
+/.cache/
+
+# Python
+__pycache__/
+
+.idea/
