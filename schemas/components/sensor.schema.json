@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MQTT discovery payload: sensor",
-  "description": "Payload of <discovery_prefix>/sensor/[<node_id>/]<object_id>/config. Home Assistant 2026.12.0.",
+  "description": "Payload of <discovery_prefix>/sensor/[<node_id>/]<object_id>/config. Home Assistant 2026.12.2.",
   "type": "object",
   "properties": {
     "qos": {
