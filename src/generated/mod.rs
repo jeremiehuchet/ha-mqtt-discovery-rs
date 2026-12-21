@@ -72,7 +72,7 @@ pub use water_heater::*;
 use serde::{Deserialize, Serialize};
 
 /// Version of Home Assistant the types were generated from.
-pub const HA_VERSION: &str = "2026.12.0";
+pub const HA_VERSION: &str = "2026.12.3";
 
 /// A discovery payload of any MQTT platform, tagged with its platform.
 ///
